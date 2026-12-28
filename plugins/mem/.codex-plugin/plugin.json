@@ -1,0 +1,14 @@
+{
+  "name": "mem",
+  "version": "0.2.0",
+  "description": "Shared memory and task coordination for any AI coding agent on a repository.",
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Mem",
+    "shortDescription": "Shared coordination and local memory",
+    "longDescription": "Retrieve relevant local user-role context and Vercel Board tasks before each turn, shared with every other agent on the repository."
+  },
+  "requires_local_executor": true
+}

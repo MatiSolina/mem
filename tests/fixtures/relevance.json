@@ -1,0 +1,843 @@
+{
+ "memories": [
+  {
+   "id": "m1",
+   "kind": "decision",
+   "text": "no quiero comentarios obvios en el codigo ni README nuevos salvo que los pida"
+  },
+  {
+   "id": "m2",
+   "kind": "prompt",
+   "text": "en la tabla de pedidos del admin falta la columna con el estado del envío"
+  },
+  {
+   "id": "m3",
+   "kind": "decision",
+   "text": "siempre mostramos los precios con IVA incluido en la tienda, el desglose va solo en la factura"
+  },
+  {
+   "id": "m4",
+   "kind": "prompt",
+   "text": "cambiá el color primario a #0F5132, es el verde de la marca"
+  },
+  {
+   "id": "m5",
+   "kind": "prompt",
+   "text": "las migraciones corrélas primero contra staging, la otra vez rompimos prod"
+  },
+  {
+   "id": "m6",
+   "kind": "prompt",
+   "text": "Reviews should only be allowed for people who actually bought the product"
+  },
+  {
+   "id": "m7",
+   "kind": "prompt",
+   "text": "no me gusta como quedó el header, volvelo a como estaba"
+  },
+  {
+   "id": "m8",
+   "kind": "decision",
+   "text": "we're going with next-intl, spanish as the default locale and english under /en"
+  },
+  {
+   "id": "m9",
+   "kind": "decision",
+   "text": "vamos a usar Stripe para los pagos, nada de Mercado Pago por ahora"
+  },
+  {
+   "id": "m10",
+   "kind": "decision",
+   "text": "envío gratis arriba de $80.000, por debajo cobramos lo que cotice el correo"
+  },
+  {
+   "id": "m11",
+   "kind": "prompt",
+   "text": "poné el footer más chico en mobile"
+  },
+  {
+   "id": "m12",
+   "kind": "decision",
+   "text": "Auth is Better Auth with magic links, we dropped passwords"
+  },
+  {
+   "id": "m13",
+   "kind": "decision",
+   "text": "el stock se descuenta recién cuando el webhook confirma el pago, no al agregar al carrito"
+  },
+  {
+   "id": "m14",
+   "kind": "prompt",
+   "text": "the order confirmation email shows the wrong total when there's a discount"
+  },
+  {
+   "id": "m15",
+   "kind": "prompt",
+   "text": "abrí un PR con esto, descripción corta"
+  },
+  {
+   "id": "m16",
+   "kind": "prompt",
+   "text": "make the tone of the product descriptions less salesy. short sentences, \"vos\" instead of \"tú\""
+  },
+  {
+   "id": "m17",
+   "kind": "prompt",
+   "text": "run the tests and tell me what fails"
+  },
+  {
+   "id": "m18",
+   "kind": "prompt",
+   "text": "The sitemap only lists 1000 products, there should be like 3400"
+  },
+  {
+   "id": "m19",
+   "kind": "prompt",
+   "text": "ok dale, seguí"
+  },
+  {
+   "id": "m20",
+   "kind": "prompt",
+   "text": "los productos sin stock tienen que verse igual en el listado, pero con el cartel de agotado y abajo de todo"
+  },
+  {
+   "id": "m21",
+   "kind": "decision",
+   "text": "Long running stuff goes to Trigger.dev, never in API routes"
+  },
+  {
+   "id": "m22",
+   "kind": "prompt",
+   "text": "what does this function do? lib/pricing/applyTax.ts"
+  },
+  {
+   "id": "m23",
+   "kind": "prompt",
+   "text": "agregá un filtro por talle y color en el listado de categorías"
+  },
+  {
+   "id": "m24",
+   "kind": "prompt",
+   "text": "CI is taking 14 minutes, can we cache the playwright browsers or something"
+  },
+  {
+   "id": "m25",
+   "kind": "prompt",
+   "text": "what's left to do?"
+  },
+  {
+   "id": "m26",
+   "kind": "prompt",
+   "text": "rollback the last deploy please, the home is down"
+  },
+  {
+   "id": "m27",
+   "kind": "prompt",
+   "text": "el export de pedidos tiene que separar con punto y coma, el contador lo abre en excel en español y se le rompen las columnas"
+  },
+  {
+   "id": "m28",
+   "kind": "prompt",
+   "text": "hydration error in the cart drawer, the count is 0 on the server and 3 on the client"
+  },
+  {
+   "id": "m29",
+   "kind": "decision",
+   "text": "el admin va en una app aparte dentro del monorepo (apps/admin), no lo mezclemos con la tienda"
+  },
+  {
+   "id": "m30",
+   "kind": "decision",
+   "text": "Prices are always stored in cents as integers, never floats."
+  },
+  {
+   "id": "m31",
+   "kind": "prompt",
+   "text": "hacé que el menú de categorias se abra con hover en desktop"
+  },
+  {
+   "id": "m32",
+   "kind": "prompt",
+   "text": "typecheck is broken after the last merge, fix it"
+  },
+  {
+   "id": "m33",
+   "kind": "prompt",
+   "text": "wishlist should work without login, save it in a cookie and merge it when they sign in"
+  },
+  {
+   "id": "m34",
+   "kind": "prompt",
+   "text": "un cliente dice que le cobramos dos veces el mismo pedido, revisá los logs"
+  },
+  {
+   "id": "m35",
+   "kind": "decision",
+   "text": "Los cupones no se acumulan: uno solo por pedido, y no aplican a productos en oferta"
+  },
+  {
+   "id": "m36",
+   "kind": "decision",
+   "text": "Guest checkout has to stay available. Don't ever force people to create an account before paying."
+  },
+  {
+   "id": "m37",
+   "kind": "prompt",
+   "text": "refactor this component, it's 600 lines long"
+  },
+  {
+   "id": "m38",
+   "kind": "prompt",
+   "text": "arrancá el dev server y sacame un screenshot de la home"
+  },
+  {
+   "id": "m39",
+   "kind": "prompt",
+   "text": "add a loading skeleton to the category page"
+  },
+  {
+   "id": "m40",
+   "kind": "prompt",
+   "text": "Customers from Tierra del Fuego get an error when calculating shipping, postal code 9410 isn't matched by any zone"
+  },
+  {
+   "id": "m41",
+   "kind": "decision",
+   "text": "feature branches get squash merged into main, conventional commits for the titles"
+  },
+  {
+   "id": "m42",
+   "kind": "prompt",
+   "text": "add an index on orders.customer_id, the account page query does a full scan"
+  },
+  {
+   "id": "m43",
+   "kind": "prompt",
+   "text": "por que tarda tanto la página de producto? el LCP está en 4.8s"
+  },
+  {
+   "id": "m44",
+   "kind": "prompt",
+   "text": "can you rename ProductCard to ProductTile everywhere"
+  },
+  {
+   "id": "m45",
+   "kind": "decision",
+   "text": "Product images live in Vercel Blob, not in the repo and not in S3"
+  },
+  {
+   "id": "m46",
+   "kind": "decision",
+   "text": "no usemos redux. el carrito va en zustand con persist en localStorage"
+  },
+  {
+   "id": "m47",
+   "kind": "decision",
+   "text": "All dates get saved in UTC and we only convert to Buenos Aires time when rendering"
+  },
+  {
+   "id": "m48",
+   "kind": "prompt",
+   "text": "importame los productos del csv que dejé en data/catalogo.csv, ojo que hay skus repetidos y me quedo con el último"
+  },
+  {
+   "id": "m49",
+   "kind": "prompt",
+   "text": "explicame la diferencia entre revalidateTag y revalidatePath"
+  },
+  {
+   "id": "m50",
+   "kind": "prompt",
+   "text": "update the dependencies but not next, leave that one on the current major"
+  },
+  {
+   "id": "m51",
+   "kind": "prompt",
+   "text": "The webhook is returning 400 in production, I think signature verification is failing. Looks like the body gets parsed before we verify it."
+  },
+  {
+   "id": "m52",
+   "kind": "decision",
+   "text": "para los tests e2e usamos playwright, no cypress"
+  },
+  {
+   "id": "m53",
+   "kind": "prompt",
+   "text": "mostrame el diff antes de commitear"
+  },
+  {
+   "id": "m54",
+   "kind": "prompt",
+   "text": "el build de vercel falla con out of memory, en local anda bien"
+  },
+  {
+   "id": "m55",
+   "kind": "decision",
+   "text": "los mails transaccionales salen por Resend con react-email, saquemos sendgrid del todo"
+  },
+  {
+   "id": "m56",
+   "kind": "decision",
+   "text": "We'll use Drizzle instead of Prisma, the cold starts were killing us"
+  },
+  {
+   "id": "m57",
+   "kind": "prompt",
+   "text": "perfecto, gracias"
+  },
+  {
+   "id": "m58",
+   "kind": "prompt",
+   "text": "commit and push"
+  },
+  {
+   "id": "m59",
+   "kind": "decision",
+   "text": "Search will be Postgres full text for now. No Algolia until we pass 10k products."
+  },
+  {
+   "id": "m60",
+   "kind": "prompt",
+   "text": "el botón de agregar al carrito no hace nada en safari mobile, fijate"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "t1",
+   "state": "ready",
+   "text": "Devoluciones: que el cliente pueda pedir cambio o reembolso desde su cuenta\nScope: apps/web/app/[locale]/account/orders, packages/payments"
+  },
+  {
+   "id": "t2",
+   "state": "ready",
+   "text": "Optimize product page images and LCP\nScope: apps/web/app/[locale]/product, apps/web/components/gallery"
+  },
+  {
+   "id": "t3",
+   "state": "completed",
+   "text": "Integrate Stripe Checkout and payment webhook\nScope: apps/web/app/api/webhooks/stripe, packages/payments"
+  },
+  {
+   "id": "t4",
+   "state": "completed",
+   "text": "Script de importación del catálogo desde CSV\nScope: packages/jobs/import-catalog.ts"
+  },
+  {
+   "id": "t5",
+   "state": "ready",
+   "text": "Split the sitemap so catalogs over 1000 products are fully listed\nScope: apps/web/app/sitemap.ts"
+  },
+  {
+   "id": "t6",
+   "state": "ready",
+   "text": "Abandoned cart reminder emails, 24h after last activity\nScope: packages/jobs, packages/emails"
+  },
+  {
+   "id": "t7",
+   "state": "ready",
+   "text": "Product search: autocomplete and typo tolerance\nScope: apps/web/components/search, packages/db/search.ts"
+  },
+  {
+   "id": "t8",
+   "state": "completed",
+   "text": "Dark mode para la tienda"
+  },
+  {
+   "id": "t9",
+   "state": "ready",
+   "text": "Make the webhook handler idempotent so retries don't create duplicate orders or charges\nScope: apps/web/app/api/webhooks/stripe"
+  },
+  {
+   "id": "t10",
+   "state": "completed",
+   "text": "Reemplazar Prisma por Drizzle\nScope: packages/db"
+  },
+  {
+   "id": "t11",
+   "state": "completed",
+   "text": "Magic link login with Better Auth\nScope: packages/auth"
+  },
+  {
+   "id": "t12",
+   "state": "ready",
+   "text": "Product reviews with star ratings\nScope: apps/web/components/reviews, packages/db"
+  },
+  {
+   "id": "t13",
+   "state": "claimed",
+   "text": "Alerta de poco stock por mail al equipo\nScope: packages/jobs, apps/admin/app/inventory"
+  },
+  {
+   "id": "t14",
+   "state": "blocked",
+   "text": "Carrier API integration for real-time shipping quotes, waiting on sandbox credentials\nScope: packages/shipping"
+  },
+  {
+   "id": "t15",
+   "state": "claimed",
+   "text": "Traducir el checkout al inglés\nScope: apps/web/messages/en.json, apps/web/app/[locale]/checkout"
+  },
+  {
+   "id": "t16",
+   "state": "completed",
+   "text": "Order history page in the customer account\nScope: apps/web/app/[locale]/account/orders"
+  },
+  {
+   "id": "t17",
+   "state": "claimed",
+   "text": "Migrar a react-email los templates que quedan en SendGrid\nScope: packages/emails"
+  },
+  {
+   "id": "t18",
+   "state": "ready",
+   "text": "Speed up CI: shard the e2e suite and cache browsers\nScope: .github/workflows"
+  },
+  {
+   "id": "t19",
+   "state": "blocked",
+   "text": "Facturación electrónica con AFIP, esperando el certificado del cliente\nScope: packages/billing"
+  },
+  {
+   "id": "t20",
+   "state": "completed",
+   "text": "Filtros por talle y color en la página de categoría\nScope: apps/web/app/[locale]/category"
+  },
+  {
+   "id": "t21",
+   "state": "completed",
+   "text": "Set up next-intl routing and locale switcher"
+  },
+  {
+   "id": "t22",
+   "state": "completed",
+   "text": "Cart store with zustand and persistence\nScope: apps/web/stores/cart.ts"
+  },
+  {
+   "id": "t23",
+   "state": "claimed",
+   "text": "Admin: edición masiva de precios\nScope: apps/admin/app/products"
+  },
+  {
+   "id": "t24",
+   "state": "completed",
+   "text": "Cupones de descuento en el carrito\nScope: packages/pricing"
+  }
+ ],
+ "cases": [
+  {
+   "id": "c1",
+   "prompt": "write a prisma query for the top 10 best sellers",
+   "relevant_memories": [
+    "m56"
+   ],
+   "relevant_tasks": [
+    "t10"
+   ]
+  },
+  {
+   "id": "c2",
+   "prompt": "add portuguese as a third language",
+   "relevant_memories": [
+    "m8"
+   ],
+   "relevant_tasks": [
+    "t21"
+   ]
+  },
+  {
+   "id": "c3",
+   "prompt": "in the bulk price editor let them type a percentage too, like +15%",
+   "relevant_memories": [
+    "m30",
+    "m29"
+   ],
+   "relevant_tasks": [
+    "t23"
+   ]
+  },
+  {
+   "id": "c4",
+   "prompt": "\"my orders\" takes 6 seconds to open for customers with lots of purchases",
+   "relevant_memories": [
+    "m42"
+   ],
+   "relevant_tasks": [
+    "t16"
+   ]
+  },
+  {
+   "id": "c5",
+   "prompt": "I want to remove the option to buy without registering",
+   "relevant_memories": [
+    "m36"
+   ],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c6",
+   "prompt": "hacé el import de los productos nuevos, te dejé otro csv en data/",
+   "relevant_memories": [
+    "m48"
+   ],
+   "relevant_tasks": [
+    "t4"
+   ]
+  },
+  {
+   "id": "c7",
+   "prompt": "quiero que cada venta genere la factura sola",
+   "relevant_memories": [
+    "m3"
+   ],
+   "relevant_tasks": [
+    "t19"
+   ]
+  },
+  {
+   "id": "c8",
+   "prompt": "subí las fotos de la colección de verano a public/ y linkealas a cada producto",
+   "relevant_memories": [
+    "m45"
+   ],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c9",
+   "prompt": "quiero mandarle un recordatorio a los que dejaron cosas en el carrito y no compraron",
+   "relevant_memories": [
+    "m55",
+    "m21",
+    "m46"
+   ],
+   "relevant_tasks": [
+    "t6"
+   ]
+  },
+  {
+   "id": "c10",
+   "prompt": "is anyone already on the low-stock alerts?",
+   "relevant_memories": [],
+   "relevant_tasks": [
+    "t13"
+   ]
+  },
+  {
+   "id": "c11",
+   "prompt": "kill whatever is running on port 3000",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c12",
+   "prompt": "buenísimo, quedó impecable",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c13",
+   "prompt": "order summary shows 59.97000000000001 for three units, fix the rounding",
+   "relevant_memories": [
+    "m30"
+   ],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c14",
+   "prompt": "the pipeline takes forever on every PR, make it faster",
+   "relevant_memories": [
+    "m24"
+   ],
+   "relevant_tasks": [
+    "t18"
+   ]
+  },
+  {
+   "id": "c15",
+   "prompt": "the PDP feels super slow on my phone",
+   "relevant_memories": [
+    "m43"
+   ],
+   "relevant_tasks": [
+    "t2"
+   ]
+  },
+  {
+   "id": "c16",
+   "prompt": "pensemos las reseñas de productos: quién puede dejar una y qué campos lleva",
+   "relevant_memories": [
+    "m6"
+   ],
+   "relevant_tasks": [
+    "t12"
+   ]
+  },
+  {
+   "id": "c17",
+   "prompt": "la rama ya está aprobada, mergeala",
+   "relevant_memories": [
+    "m41"
+   ],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c18",
+   "prompt": "continue",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c19",
+   "prompt": "cuánta memoria está usando node en mi máquina ahora?",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c20",
+   "prompt": "agregá mercado pago como opción en el checkout",
+   "relevant_memories": [
+    "m9",
+    "m13"
+   ],
+   "relevant_tasks": [
+    "t3"
+   ]
+  },
+  {
+   "id": "c21",
+   "prompt": "hay textos en español en la pantalla de pago cuando entro por /en",
+   "relevant_memories": [
+    "m8"
+   ],
+   "relevant_tasks": [
+    "t15"
+   ]
+  },
+  {
+   "id": "c22",
+   "prompt": "los usuarios se quejan de que el link para entrar vence muy rapido",
+   "relevant_memories": [
+    "m12"
+   ],
+   "relevant_tasks": [
+    "t11"
+   ]
+  },
+  {
+   "id": "c23",
+   "prompt": "armame un csv con las ventas de noviembre para el contador",
+   "relevant_memories": [
+    "m27",
+    "m47"
+   ],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c24",
+   "prompt": "el precio de las cards aparece sin impuestos, tiene que ser el final",
+   "relevant_memories": [
+    "m3",
+    "m22"
+   ],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c25",
+   "prompt": "armame un regex para validar teléfonos argentinos",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c26",
+   "prompt": "escribí tests de punta a punta para los filtros de categoría",
+   "relevant_memories": [
+    "m52",
+    "m23"
+   ],
+   "relevant_tasks": [
+    "t20"
+   ]
+  },
+  {
+   "id": "c27",
+   "prompt": "convert this json to yaml",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c28",
+   "prompt": "reemplazá el buscador por algolia",
+   "relevant_memories": [
+    "m59"
+   ],
+   "relevant_tasks": [
+    "t7"
+   ]
+  },
+  {
+   "id": "c29",
+   "prompt": "what's the difference between type and interface in typescript",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c30",
+   "prompt": "shipping quote fails for some zip codes in the south",
+   "relevant_memories": [
+    "m40"
+   ],
+   "relevant_tasks": [
+    "t14"
+   ]
+  },
+  {
+   "id": "c31",
+   "prompt": "cómo devolvemos la plata cuando alguien se arrepiente de la compra?",
+   "relevant_memories": [
+    "m9"
+   ],
+   "relevant_tasks": [
+    "t1"
+   ]
+  },
+  {
+   "id": "c32",
+   "prompt": "escribime un mail para avisarle a un cliente que la semana que viene me tomo vacaciones",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c33",
+   "prompt": "guardar favoritos aunque no estén logueados",
+   "relevant_memories": [
+    "m33"
+   ],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c34",
+   "prompt": "permitir combinar dos códigos de descuento en la misma compra",
+   "relevant_memories": [
+    "m35"
+   ],
+   "relevant_tasks": [
+    "t24"
+   ]
+  },
+  {
+   "id": "c35",
+   "prompt": "el total del mail de compra sigue mal cuando usan un cupón",
+   "relevant_memories": [
+    "m14",
+    "m55"
+   ],
+   "relevant_tasks": [
+    "t17"
+   ]
+  },
+  {
+   "id": "c36",
+   "prompt": "how do I exit vim lol",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c37",
+   "prompt": "write the descriptions for the 12 new mugs",
+   "relevant_memories": [
+    "m16"
+   ],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c38",
+   "prompt": "Show whether each order has been shipped in the backoffice list",
+   "relevant_memories": [
+    "m2",
+    "m29"
+   ],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c39",
+   "prompt": "run the linter",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c40",
+   "prompt": "hold the inventory for 15 minutes as soon as someone adds an item to their cart",
+   "relevant_memories": [
+    "m13"
+   ],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c41",
+   "prompt": "otra vez un pago duplicado, ahora en la orden 4412",
+   "relevant_memories": [
+    "m34"
+   ],
+   "relevant_tasks": [
+    "t9"
+   ]
+  },
+  {
+   "id": "c42",
+   "prompt": "google no está indexando la mayoría del catálogo, qué puede ser?",
+   "relevant_memories": [
+    "m18"
+   ],
+   "relevant_tasks": [
+    "t5"
+   ]
+  },
+  {
+   "id": "c43",
+   "prompt": "hola, cómo andás?",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c44",
+   "prompt": "sigue sin andar lo de comprar desde el iphone, toco y no pasa nada",
+   "relevant_memories": [
+    "m60"
+   ],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c45",
+   "prompt": "run the new migration against prod",
+   "relevant_memories": [
+    "m5",
+    "m56"
+   ],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c46",
+   "prompt": "dejá de usar tantos emojis en las respuestas",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c47",
+   "prompt": "The little badge in the navbar flickers from 0 to the right number on every page load",
+   "relevant_memories": [
+    "m28",
+    "m46"
+   ],
+   "relevant_tasks": [
+    "t22"
+   ]
+  },
+  {
+   "id": "c48",
+   "prompt": "the monthly sales report endpoint times out, it needs like 5 minutes to run",
+   "relevant_memories": [
+    "m21"
+   ],
+   "relevant_tasks": []
+  }
+ ]
+}

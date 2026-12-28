@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db
+.board/
+.env*
+node_modules/
+.DS_Store

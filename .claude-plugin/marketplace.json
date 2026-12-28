@@ -1,0 +1,12 @@
+{
+  "name": "mem-local",
+  "description": "Local marketplace for the Mem plugin.",
+  "owner": {"name": "Mati Solina"},
+  "plugins": [
+    {
+      "name": "mem",
+      "source": "./plugins/mem",
+      "description": "Shared memory and task coordination for any AI coding agent on a repository."
+    }
+  ]
+}

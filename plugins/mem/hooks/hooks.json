@@ -1,0 +1,10 @@
+{
+  "description": "Opt-in repository context; no work if the repository has not been configured.",
+  "hooks": {
+    "SessionStart": [{"hooks":[{"type":"command","command":"python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/hook.py\"","timeout":15,"statusMessage":"🧩 Mem · checking repository"}]}],
+    "UserPromptSubmit": [{"hooks":[{"type":"command","command":"python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/hook.py\"","timeout":25,"statusMessage":"🧩 Mem · retrieving context","additionalContextLimit":2500}]}],
+    "SubagentStart": [{"hooks":[{"type":"command","command":"python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/hook.py\"","timeout":15,"statusMessage":"🧩 Mem · coordinating agent"}]}],
+    "PreToolUse": [{"matcher":"mcp__.*mem__(create|claim|renew|release|complete|reply)_task","hooks":[{"type":"command","command":"python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/hook.py\"","timeout":10,"statusMessage":"🧩 Mem · checking identity"}]}],
+    "Stop": [{"hooks":[{"type":"command","command":"python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/hook.py\"","timeout":10,"statusMessage":"🧩 Mem · recording turn"}]}]
+  }
+}

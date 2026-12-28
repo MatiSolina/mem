@@ -1,0 +1,12 @@
+{
+  "name": "mem",
+  "version": "0.2.0",
+  "description": "Shared memory and task coordination for any AI coding agent on a repository.",
+  "author": {"name": "Mati Solina"},
+  "mcpServers": {
+    "mem": {
+      "command": "python3",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/mcp_server.py"]
+    }
+  }
+}

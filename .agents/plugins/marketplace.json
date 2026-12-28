@@ -1,0 +1,1 @@
+{"name":"mem-local","interface":{"displayName":"Mem"},"plugins":[{"name":"mem","source":{"source":"local","path":"./plugins/mem"},"policy":{"installation":"AVAILABLE","authentication":"ON_INSTALL"},"category":"Developer tools"}]}

@@ -1,0 +1,917 @@
+{
+ "memories": [
+  {
+   "id": "m1",
+   "kind": "decision",
+   "text": "Todas las fechas se guardan en UTC y se convierten a la zona horaria de la clínica solo en el frontend. Nunca guardar hora local."
+  },
+  {
+   "id": "m2",
+   "kind": "decision",
+   "text": "we're going with Postgres row-level security for tenant isolation, every table has clinic_id. no filtering by hand in the endpoints"
+  },
+  {
+   "id": "m3",
+   "kind": "decision",
+   "text": "Para los recordatorios usamos WhatsApp primero y si falla SMS. Email solo para comprobantes."
+  },
+  {
+   "id": "m4",
+   "kind": "decision",
+   "text": "Never hard delete patients. Set archived_at and keep the record, it's a legal requirement"
+  },
+  {
+   "id": "m5",
+   "kind": "decision",
+   "text": "Background jobs run on Celery with Redis. Don't add another queue, and don't use FastAPI BackgroundTasks for anything that matters"
+  },
+  {
+   "id": "m6",
+   "kind": "decision",
+   "text": "los turnos duran múltiplos de 15 minutos, siempre. nada de duraciones libres"
+  },
+  {
+   "id": "m7",
+   "kind": "decision",
+   "text": "use TanStack Query for server state, no Redux. zustand only for the calendar drag state"
+  },
+  {
+   "id": "m8",
+   "kind": "decision",
+   "text": "El link de cancelación del paciente vence 2 horas antes del turno, despues de eso tiene que llamar a la clinica"
+  },
+  {
+   "id": "m9",
+   "kind": "decision",
+   "text": "Payments go through Mercado Pago only for now. Stripe is out until we open in another country"
+  },
+  {
+   "id": "m10",
+   "kind": "decision",
+   "text": "No loguear nunca datos de pacientes: ni nombre, ni dni, ni telefono. En los logs va solo el id"
+  },
+  {
+   "id": "m11",
+   "kind": "decision",
+   "text": "Alembic migrations must be backwards compatible, expand then contract, because we deploy without downtime"
+  },
+  {
+   "id": "m12",
+   "kind": "decision",
+   "text": "El calendario lo hacemos propio, no FullCalendar. Ya lo probamos y el drag en mobile era un desastre"
+  },
+  {
+   "id": "m13",
+   "kind": "decision",
+   "text": "Auth: short-lived access token (15 min) + refresh token in an httpOnly cookie. Nothing in localStorage"
+  },
+  {
+   "id": "m14",
+   "kind": "decision",
+   "text": "Los tests de la API corren contra un postgres real en docker, nada de sqlite ni mocks de la db"
+  },
+  {
+   "id": "m15",
+   "kind": "decision",
+   "text": "Roles are fixed: owner, receptionist, professional. We are not building custom permissions"
+  },
+  {
+   "id": "m16",
+   "kind": "decision",
+   "text": "Textos de la UI siempre en español rioplatense con voseo, y todo pasa por el archivo de i18n, nada hardcodeado"
+  },
+  {
+   "id": "m17",
+   "kind": "decision",
+   "text": "Double booking is prevented with an exclusion constraint in postgres, not with application checks"
+  },
+  {
+   "id": "m18",
+   "kind": "decision",
+   "text": "Google Calendar sync is one way, from us to Google. We never read events back"
+  },
+  {
+   "id": "m19",
+   "kind": "decision",
+   "text": "Las facturas se emiten por AFIP con el worker, nunca dentro del request. Si AFIP está caído se reintenta hasta 24hs"
+  },
+  {
+   "id": "m20",
+   "kind": "decision",
+   "text": "Errors from the API always follow problem+json with a stable code field, the frontend maps the code to a message"
+  },
+  {
+   "id": "m21",
+   "kind": "prompt",
+   "text": "el calendario semanal se rompe cuando hay mas de 6 profesionales, hacé scroll horizontal con la columna de horas fija"
+  },
+  {
+   "id": "m22",
+   "kind": "prompt",
+   "text": "add a filter by professional to the appointments list"
+  },
+  {
+   "id": "m23",
+   "kind": "prompt",
+   "text": "los recordatorios se estan mandando dos veces cuando reinicia el worker, fijate si la task es idempotente"
+  },
+  {
+   "id": "m24",
+   "kind": "prompt",
+   "text": "the login page flashes the dashboard for a second before redirecting, fix it"
+  },
+  {
+   "id": "m25",
+   "kind": "prompt",
+   "text": "run the tests and fix whatever is failing"
+  },
+  {
+   "id": "m26",
+   "kind": "prompt",
+   "text": "agregá un botón para exportar la lista de pacientes a csv"
+  },
+  {
+   "id": "m27",
+   "kind": "prompt",
+   "text": "refactor the availability service, get_slots is 300 lines and nobody understands it"
+  },
+  {
+   "id": "m28",
+   "kind": "prompt",
+   "text": "cambiá el color del botón primario a #0F766E"
+  },
+  {
+   "id": "m29",
+   "kind": "prompt",
+   "text": "why is the patients search so slow? it takes like 4 seconds with 20k patients"
+  },
+  {
+   "id": "m30",
+   "kind": "prompt",
+   "text": "hacé que la recepcionista pueda marcar un turno como ausente desde el calendario"
+  },
+  {
+   "id": "m31",
+   "kind": "prompt",
+   "text": "write the README section on how to run the project locally with docker compose"
+  },
+  {
+   "id": "m32",
+   "kind": "prompt",
+   "text": "el webhook de mercado pago devuelve 500 cuando llega un pago sin external_reference"
+  },
+  {
+   "id": "m33",
+   "kind": "prompt",
+   "text": "commit this and push"
+  },
+  {
+   "id": "m34",
+   "kind": "prompt",
+   "text": "add sentry to the backend and the workers"
+  },
+  {
+   "id": "m35",
+   "kind": "prompt",
+   "text": "en safari el date picker muestra un dia menos, arreglalo"
+  },
+  {
+   "id": "m36",
+   "kind": "prompt",
+   "text": "la plantilla de whatsapp fue rechazada por meta, cambiale el texto para que no parezca promocion"
+  },
+  {
+   "id": "m37",
+   "kind": "prompt",
+   "text": "add pagination to GET /patients, cursor based"
+  },
+  {
+   "id": "m38",
+   "kind": "prompt",
+   "text": "la importación de pacientes desde excel falla si el telefono viene con espacios o guiones, normalizalo a E.164"
+  },
+  {
+   "id": "m39",
+   "kind": "prompt",
+   "text": "show the holidays greyed out on the calendar, clinics should be able to load their own"
+  },
+  {
+   "id": "m40",
+   "kind": "prompt",
+   "text": "actualizá las dependencias del frontend y fijate que el build siga andando"
+  },
+  {
+   "id": "m41",
+   "kind": "prompt",
+   "text": "la pantalla de configuracion de horarios no guarda si el profesional atiende en dos sucursales"
+  },
+  {
+   "id": "m42",
+   "kind": "prompt",
+   "text": "create a waitlist: when an appointment is cancelled, offer the slot to the next patient in line"
+  },
+  {
+   "id": "m43",
+   "kind": "prompt",
+   "text": "el ci tarda 14 minutos, cacheá las dependencias y paralelizá los tests"
+  },
+  {
+   "id": "m44",
+   "kind": "prompt",
+   "text": "the patient notes textarea loses what you typed if the session expires, save a draft"
+  },
+  {
+   "id": "m45",
+   "kind": "prompt",
+   "text": "mové los secrets del docker-compose a un .env y agregalo al gitignore"
+  },
+  {
+   "id": "m46",
+   "kind": "prompt",
+   "text": "rename Doctor to Professional everywhere, models, routes and components"
+  },
+  {
+   "id": "m47",
+   "kind": "prompt",
+   "text": "el pdf de la receta sale con los acentos rotos"
+  },
+  {
+   "id": "m48",
+   "kind": "prompt",
+   "text": "add an endpoint for monthly stats: appointments, no-shows and revenue by professional"
+  },
+  {
+   "id": "m49",
+   "kind": "prompt",
+   "text": "la tabla de turnos en el celu se ve cortada, hacela tarjetas abajo de 640px"
+  },
+  {
+   "id": "m50",
+   "kind": "prompt",
+   "text": "add rate limiting to the public booking page, someone is hitting it with a bot"
+  },
+  {
+   "id": "m51",
+   "kind": "prompt",
+   "text": "fijate por qué el deploy de ayer tiró abajo el worker"
+  },
+  {
+   "id": "m52",
+   "kind": "prompt",
+   "text": "the modal for creating an appointment should close with escape and focus the first field"
+  },
+  {
+   "id": "m53",
+   "kind": "prompt",
+   "text": "poné un seed con 3 clínicas y datos falsos para desarrollo"
+  },
+  {
+   "id": "m54",
+   "kind": "prompt",
+   "text": "google token refresh fails after a week and the sync stops silently, show the clinic a reconnect banner"
+  },
+  {
+   "id": "m55",
+   "kind": "prompt",
+   "text": "los turnos recurrentes: que se puedan repetir cada semana hasta 12 veces, y cancelar uno solo o toda la serie"
+  },
+  {
+   "id": "m56",
+   "kind": "prompt",
+   "text": "make the sidebar collapsible and remember the state"
+  },
+  {
+   "id": "m57",
+   "kind": "prompt",
+   "text": "la factura tiene que llevar el numero de obra social cuando el paciente tiene cobertura"
+  },
+  {
+   "id": "m58",
+   "kind": "prompt",
+   "text": "add dark mode"
+  },
+  {
+   "id": "m59",
+   "kind": "prompt",
+   "text": "borrá el código muerto del viejo sistema de mails, ya no lo usa nadie"
+  },
+  {
+   "id": "m60",
+   "kind": "prompt",
+   "text": "when the professional blocks a day off, existing appointments should be listed so the receptionist can reschedule them"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "t1",
+   "state": "ready",
+   "text": "Send reminder 24h before the appointment and again 2h before\nScope: workers/reminders.py, api/settings.py"
+  },
+  {
+   "id": "t2",
+   "state": "completed",
+   "text": "Make reminder task idempotent with a sent_at key\nScope: workers/reminders.py"
+  },
+  {
+   "id": "t3",
+   "state": "claimed",
+   "text": "Lista de espera: ofrecer el turno liberado al siguiente paciente\nScope: api/waitlist, workers/waitlist.py"
+  },
+  {
+   "id": "t4",
+   "state": "completed",
+   "text": "Move patient search to a trigram index\nScope: api/patients/search.py, migrations"
+  },
+  {
+   "id": "t5",
+   "state": "ready",
+   "text": "Exportar pacientes a CSV\nScope: api/patients/export.py, web/src/patients"
+  },
+  {
+   "id": "t6",
+   "state": "blocked",
+   "text": "Facturación AFIP: falta el certificado de producción\nScope: workers/invoicing.py"
+  },
+  {
+   "id": "t7",
+   "state": "completed",
+   "text": "Calendario semanal con scroll horizontal y horas fijas\nScope: web/src/calendar"
+  },
+  {
+   "id": "t8",
+   "state": "claimed",
+   "text": "Recurring appointments: series model, cancel one or all\nScope: api/appointments/series.py, web/src/calendar"
+  },
+  {
+   "id": "t9",
+   "state": "ready",
+   "text": "Rate limit the public booking endpoints\nScope: api/public/booking.py"
+  },
+  {
+   "id": "t10",
+   "state": "completed",
+   "text": "Rename Doctor to Professional across the codebase"
+  },
+  {
+   "id": "t11",
+   "state": "completed",
+   "text": "Login con refresh token en cookie httpOnly\nScope: api/auth, web/src/auth"
+  },
+  {
+   "id": "t12",
+   "state": "ready",
+   "text": "Banner para reconectar Google Calendar cuando vence el token\nScope: web/src/settings/integrations, workers/gcal.py"
+  },
+  {
+   "id": "t13",
+   "state": "blocked",
+   "text": "WhatsApp template approval by Meta\nScope: workers/messaging/templates"
+  },
+  {
+   "id": "t14",
+   "state": "completed",
+   "text": "Speed up CI: cache deps and parallel pytest\nScope: .github/workflows/ci.yml"
+  },
+  {
+   "id": "t15",
+   "state": "ready",
+   "text": "Monthly stats dashboard: no-shows, revenue, occupancy\nScope: api/stats, web/src/reports"
+  },
+  {
+   "id": "t16",
+   "state": "claimed",
+   "text": "Soporte multi sucursal en los horarios de atención\nScope: api/schedules, web/src/settings/hours"
+  },
+  {
+   "id": "t17",
+   "state": "completed",
+   "text": "Handle Mercado Pago webhooks without external_reference\nScope: api/payments/webhook.py"
+  },
+  {
+   "id": "t18",
+   "state": "ready",
+   "text": "Dark mode"
+  },
+  {
+   "id": "t19",
+   "state": "completed",
+   "text": "Excel import with phone normalization\nScope: api/patients/import.py"
+  },
+  {
+   "id": "t20",
+   "state": "ready",
+   "text": "Devolución de la seña cuando el paciente cancela con anticipación\nScope: api/payments/refunds.py"
+  },
+  {
+   "id": "t21",
+   "state": "completed",
+   "text": "Sentry en backend y workers\nScope: api/main.py, workers/app.py"
+  },
+  {
+   "id": "t22",
+   "state": "claimed",
+   "text": "Audit log of who viewed or edited a clinical record\nScope: api/audit"
+  },
+  {
+   "id": "t23",
+   "state": "completed",
+   "text": "PDF prescriptions: embed font to fix accents\nScope: api/prescriptions/pdf.py"
+  },
+  {
+   "id": "t24",
+   "state": "ready",
+   "text": "Mobile cards for the appointments table\nScope: web/src/appointments"
+  }
+ ],
+ "cases": [
+  {
+   "id": "c1",
+   "prompt": "los pacientes están recibiendo el recordatorio duplicado otra vez",
+   "relevant_memories": [
+    "m3",
+    "m23"
+   ],
+   "relevant_tasks": [
+    "t2"
+   ]
+  },
+  {
+   "id": "c2",
+   "prompt": "add a setting so each clinic picks how many hours before we notify the patient",
+   "relevant_memories": [
+    "m3"
+   ],
+   "relevant_tasks": [
+    "t1"
+   ]
+  },
+  {
+   "id": "c3",
+   "prompt": "quiero poder borrar un paciente desde la ficha, agregá el botón",
+   "relevant_memories": [
+    "m4"
+   ],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c4",
+   "prompt": "in Madrid the appointments show up 4 hours early. The database value looks fine to me, so what are we doing wrong?",
+   "relevant_memories": [
+    "m1"
+   ],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c5",
+   "prompt": "dos recepcionistas reservaron el mismo horario al mismo tiempo, como puede ser?",
+   "relevant_memories": [
+    "m17"
+   ],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c6",
+   "prompt": "create a table for consulting rooms, with its migration",
+   "relevant_memories": [
+    "m2",
+    "m11"
+   ],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c7",
+   "prompt": "seguí con lo de las sucursales en la pantalla de horarios",
+   "relevant_memories": [
+    "m41"
+   ],
+   "relevant_tasks": [
+    "t16"
+   ]
+  },
+  {
+   "id": "c8",
+   "prompt": "necesito renombrar la columna phone a mobile en patients",
+   "relevant_memories": [
+    "m11"
+   ],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c9",
+   "prompt": "the front desk should be able to edit prices but not see revenue, let's add a toggle per user for that",
+   "relevant_memories": [
+    "m15"
+   ],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c10",
+   "prompt": "logueá el payload completo cuando falla una reserva, así podemos debuggear. Ahora no se ve nada",
+   "relevant_memories": [
+    "m10"
+   ],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c11",
+   "prompt": "can we accept credit cards with stripe?",
+   "relevant_memories": [
+    "m9"
+   ],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c12",
+   "prompt": "seguí con la lista de espera",
+   "relevant_memories": [
+    "m42"
+   ],
+   "relevant_tasks": [
+    "t3"
+   ]
+  },
+  {
+   "id": "c13",
+   "prompt": "where were we with exporting patients to a spreadsheet",
+   "relevant_memories": [
+    "m26"
+   ],
+   "relevant_tasks": [
+    "t5"
+   ]
+  },
+  {
+   "id": "c14",
+   "prompt": "me escribió el contador, las facturas no salen desde anoche. Fijate que puede estar pasando",
+   "relevant_memories": [
+    "m19"
+   ],
+   "relevant_tasks": [
+    "t6"
+   ]
+  },
+  {
+   "id": "c15",
+   "prompt": "write tests for the new waitlist endpoints",
+   "relevant_memories": [
+    "m14",
+    "m42"
+   ],
+   "relevant_tasks": [
+    "t3"
+   ]
+  },
+  {
+   "id": "c16",
+   "prompt": "mockeá la base en los tests de turnos",
+   "relevant_memories": [
+    "m14"
+   ],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c17",
+   "prompt": "CI is taking forever again",
+   "relevant_memories": [
+    "m43"
+   ],
+   "relevant_tasks": [
+    "t14"
+   ]
+  },
+  {
+   "id": "c18",
+   "prompt": "traé los eventos del google calendar del profesional asi no damos turnos en esos horarios",
+   "relevant_memories": [
+    "m18"
+   ],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c19",
+   "prompt": "two clinics say the Google sync just stopped working and nobody told them",
+   "relevant_memories": [
+    "m54"
+   ],
+   "relevant_tasks": [
+    "t12"
+   ]
+  },
+  {
+   "id": "c20",
+   "prompt": "poné el jwt en localstorage que es mas facil",
+   "relevant_memories": [
+    "m13"
+   ],
+   "relevant_tasks": [
+    "t11"
+   ]
+  },
+  {
+   "id": "c21",
+   "prompt": "users are getting kicked out every 15 minutes",
+   "relevant_memories": [
+    "m13"
+   ],
+   "relevant_tasks": [
+    "t11"
+   ]
+  },
+  {
+   "id": "c22",
+   "prompt": "let's just install fullcalendar and be done with it",
+   "relevant_memories": [
+    "m12"
+   ],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c23",
+   "prompt": "un paciente quiso cancelar una hora antes y el link le dice que ya venció. Es un bug?",
+   "relevant_memories": [
+    "m8"
+   ],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c24",
+   "prompt": "que el profesional pueda escribir a mano cuánto dura la consulta, por ej 25 min",
+   "relevant_memories": [
+    "m6"
+   ],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c25",
+   "prompt": "which language do we write labels in? the new screen has them in English",
+   "relevant_memories": [
+    "m16"
+   ],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c26",
+   "prompt": "mostrá un mensaje mas claro cuando la api devuelve un error de conflicto",
+   "relevant_memories": [
+    "m16",
+    "m20"
+   ],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c27",
+   "prompt": "let them cancel only the one on the 14th and leave the rest of the weekly ones",
+   "relevant_memories": [
+    "m55"
+   ],
+   "relevant_tasks": [
+    "t8"
+   ]
+  },
+  {
+   "id": "c28",
+   "prompt": "refund the patient if they cancel two days before",
+   "relevant_memories": [
+    "m9"
+   ],
+   "relevant_tasks": [
+    "t20"
+   ]
+  },
+  {
+   "id": "c29",
+   "prompt": "el webhook de pagos sigue tirando 500",
+   "relevant_memories": [
+    "m32"
+   ],
+   "relevant_tasks": [
+    "t17"
+   ]
+  },
+  {
+   "id": "c30",
+   "prompt": "bots are spamming the page where patients book, can you do something about it?",
+   "relevant_memories": [
+    "m50"
+   ],
+   "relevant_tasks": [
+    "t9"
+   ]
+  },
+  {
+   "id": "c31",
+   "prompt": "armá el reporte mensual de ausentismo",
+   "relevant_memories": [
+    "m48"
+   ],
+   "relevant_tasks": [
+    "t15"
+   ]
+  },
+  {
+   "id": "c32",
+   "prompt": "buscar a alguien por apellido tarda una eternidad",
+   "relevant_memories": [
+    "m29"
+   ],
+   "relevant_tasks": [
+    "t4"
+   ]
+  },
+  {
+   "id": "c33",
+   "prompt": "how should I share the server data between these two components? was thinking of redux",
+   "relevant_memories": [
+    "m7"
+   ],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c34",
+   "prompt": "hay que limpiar los archivos temporales todas las noches, dónde lo corro?",
+   "relevant_memories": [
+    "m5"
+   ],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c35",
+   "prompt": "an old patient record disappeared from the list, I need to know who touched it",
+   "relevant_memories": [
+    "m4"
+   ],
+   "relevant_tasks": [
+    "t22"
+   ]
+  },
+  {
+   "id": "c36",
+   "prompt": "los mensajes de whatsapp no salen, meta los sigue rechazando",
+   "relevant_memories": [
+    "m3",
+    "m36"
+   ],
+   "relevant_tasks": [
+    "t13"
+   ]
+  },
+  {
+   "id": "c37",
+   "prompt": "la ñ y las tildes salen como cuadraditos en la receta",
+   "relevant_memories": [
+    "m47"
+   ],
+   "relevant_tasks": [
+    "t23"
+   ]
+  },
+  {
+   "id": "c38",
+   "prompt": "today's appointments table is unreadable on a phone",
+   "relevant_memories": [
+    "m49"
+   ],
+   "relevant_tasks": [
+    "t24"
+   ]
+  },
+  {
+   "id": "c39",
+   "prompt": "importé un excel y los números quedaron con guiones",
+   "relevant_memories": [
+    "m38"
+   ],
+   "relevant_tasks": [
+    "t19"
+   ]
+  },
+  {
+   "id": "c40",
+   "prompt": "print the health insurance member id on the bill",
+   "relevant_memories": [
+    "m57"
+   ],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c41",
+   "prompt": "dale, gracias",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c42",
+   "prompt": "corré el linter y arreglá lo que salte",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c43",
+   "prompt": "commit and push",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c44",
+   "prompt": "qué hora es en tokio ahora",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c45",
+   "prompt": "explain the difference between a mutex and a semaphore",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c46",
+   "prompt": "abrí un PR con estos cambios",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c47",
+   "prompt": "sos lo más, quedó perfecto",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c48",
+   "prompt": "el botón de ayuda tapa el botón de guardar en la pantalla de perfil",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c49",
+   "prompt": "ok, seguí",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c50",
+   "prompt": "undo the last change",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c51",
+   "prompt": "convertí este json a yaml",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c52",
+   "prompt": "is there a way to make the calendar app on my mac start the week on monday?",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c53",
+   "prompt": "cuánto espacio libre queda en el disco?",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c54",
+   "prompt": "what does this mean: ECONNREFUSED 127.0.0.1:3000",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c55",
+   "prompt": "haceme un script que renombre las fotos de mis vacaciones por fecha. Están todas en una carpeta",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c56",
+   "prompt": "add a return type hint to the health check endpoint",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c57",
+   "prompt": "resumime qué hiciste hoy",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c58",
+   "prompt": "show me the git log for this week",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c59",
+   "prompt": "the footer link to the terms page is broken, fix it",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  },
+  {
+   "id": "c60",
+   "prompt": "cambiá el favicon por el logo nuevo",
+   "relevant_memories": [],
+   "relevant_tasks": []
+  }
+ ]
+}
